@@ -1,0 +1,28 @@
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+      - preprocess.py
+      - data/raw/winequality-red.csv
+    outs:
+      - data/train.csv
+      - data/test.csv
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - data/train.csv
+    outs:
+      - models/model.joblib
+  validate:
+    cmd: python validate.py
+    deps:
+      - validate.py
+      - models/model.joblib
+      - data/test.csv
+    metrics:
+      - metrics.json:
+          cache: false
+    plots:
+      - plots/confusion_matrix.png:
+          cache: false

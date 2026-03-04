@@ -1,0 +1,62 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: data/raw/winequality-red.csv
+      hash: md5
+      md5: 2daeecee174368f8a33b82c8cccae3a5
+      size: 84199
+    - path: preprocess.py
+      hash: md5
+      md5: 8e572569dc08ff08aa89b879bffc6ba0
+      size: 533
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: b4a89c134d53fd6391ab308b0430ac4e
+      size: 18864
+    - path: data/train.csv
+      hash: md5
+      md5: ec6c11653c509f4cc35d4ba0b4f63694
+      size: 74882
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: ec6c11653c509f4cc35d4ba0b4f63694
+      size: 74882
+    - path: train.py
+      hash: md5
+      md5: 1413736b8d450ac40ee2aafa112dc986
+      size: 400
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: b58dce9e8c6a9a7bc60a38fda76f5dd9
+      size: 3075209
+  validate:
+    cmd: python validate.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: b4a89c134d53fd6391ab308b0430ac4e
+      size: 18864
+    - path: models/model.joblib
+      hash: md5
+      md5: b58dce9e8c6a9a7bc60a38fda76f5dd9
+      size: 3075209
+    - path: validate.py
+      hash: md5
+      md5: 9bb42bdc98b40c3f1ab07f61fe7b4654
+      size: 785
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 379809f66900b96e9651cff75e029ef7
+      size: 66
+    - path: plots/confusion_matrix.png
+      hash: md5
+      md5: 73268667d891e0f23baa702ec41f452d
+      size: 16372
