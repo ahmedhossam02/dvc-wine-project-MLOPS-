@@ -29,13 +29,13 @@ stages:
       size: 74882
     - path: train.py
       hash: md5
-      md5: 1413736b8d450ac40ee2aafa112dc986
-      size: 400
+      md5: 7657dde9467e30dabd58562d7857c960
+      size: 413
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: b58dce9e8c6a9a7bc60a38fda76f5dd9
-      size: 3075209
+      md5: 84ac06f40517aa84d57d388f37046a7f
+      size: 1455
   validate:
     cmd: python validate.py
     deps:
@@ -45,8 +45,8 @@ stages:
       size: 18864
     - path: models/model.joblib
       hash: md5
-      md5: b58dce9e8c6a9a7bc60a38fda76f5dd9
-      size: 3075209
+      md5: 84ac06f40517aa84d57d388f37046a7f
+      size: 1455
     - path: validate.py
       hash: md5
       md5: 9bb42bdc98b40c3f1ab07f61fe7b4654
@@ -54,9 +54,9 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 379809f66900b96e9651cff75e029ef7
-      size: 66
+      md5: f7bef49d31cda9875ed3fdf646522574
+      size: 67
     - path: plots/confusion_matrix.png
       hash: md5
-      md5: 73268667d891e0f23baa702ec41f452d
-      size: 16372
+      md5: bbe5c48f87492b75a4cd8e39b5657bef
+      size: 16031
