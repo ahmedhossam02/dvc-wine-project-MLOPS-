@@ -14,15 +14,9 @@ stages:
       - data/train.csv
     outs:
       - models/model.joblib
-  validate:
-    cmd: python validate.py
+  tune:
+    cmd: python tune.py
     deps:
-      - validate.py
-      - models/model.joblib
+      - tune.py
+      - data/train.csv
       - data/test.csv
-    metrics:
-      - metrics.json:
-          cache: false
-    plots:
-      - plots/confusion_matrix.png:
-          cache: false
