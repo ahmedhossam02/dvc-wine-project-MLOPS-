@@ -60,3 +60,18 @@ stages:
       hash: md5
       md5: 73268667d891e0f23baa702ec41f452d
       size: 16372
+  tune:
+    cmd: python tune.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: b4a89c134d53fd6391ab308b0430ac4e
+      size: 18864
+    - path: data/train.csv
+      hash: md5
+      md5: ec6c11653c509f4cc35d4ba0b4f63694
+      size: 74882
+    - path: tune.py
+      hash: md5
+      md5: 3fc9f23d3d125653976f446b807efe60
+      size: 1772
